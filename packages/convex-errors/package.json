@@ -1,6 +1,6 @@
 {
   "name": "@cs-stack/convex-errors",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "One consistent, typed way to define, throw, catch, show and translate errors in Convex apps.",
   "keywords": [
     "convex",
