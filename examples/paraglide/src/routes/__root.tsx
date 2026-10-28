@@ -1,6 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { getLocale } from "../paraglide/runtime.js";
+import { getLocale } from "#src/paraglide/runtime.js";
 
 export const Route = createRootRoute({
   head: () => ({

@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
-import { api } from "../lib/api";
-import { errorMessage } from "../lib/errors";
-import { m } from "../paraglide/messages.js";
-import { setLocale } from "../paraglide/runtime.js";
+import { api } from "#src/lib/api.ts";
+import { errorMessage } from "#src/lib/errors.ts";
+import { m } from "#src/paraglide/messages.js";
+import { setLocale } from "#src/paraglide/runtime.js";
 
 export const Route = createFileRoute("/")({ component: Notes });
 

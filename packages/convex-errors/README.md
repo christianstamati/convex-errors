@@ -170,6 +170,21 @@ The raw error goes to `console.error`, or to `log` if you pass one. Write your o
 
 Without `createAttempt`, `errors.message(error)` gives the text for any caught error. It never throws.
 
+```ts
+import { toast } from "sonner";
+import { errors } from "@convex/errors";
+
+export const removeNote = async (remove: () => Promise<null>, close: () => void) => {
+  try {
+    await remove();
+    close();
+  } catch (error) {
+    console.error(error);
+    toast.error(errors.message(error));
+  }
+};
+```
+
 ## Translate them
 
 `errors.translate` checks a locale against the codes and their params. Leaving a code out, or reading a param that doesn't exist, fails the type check.

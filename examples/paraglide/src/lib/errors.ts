@@ -1,5 +1,5 @@
-import { errors } from "../../convex/errors";
-import { m } from "../paraglide/messages.js";
+import { errors } from "#convex/errors.ts";
+import { m } from "#src/paraglide/messages.js";
 
 /** The text for any caught error, in the current language. */
 export const errorMessage = (error: unknown) =>

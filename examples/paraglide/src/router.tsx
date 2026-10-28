@@ -1,6 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
-import { routeTree } from "./routeTree.gen";
+import { routeTree } from "#src/routeTree.gen.ts";
 
 export const getRouter = () => {
   const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL);

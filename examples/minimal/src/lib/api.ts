@@ -1,4 +1,4 @@
-import { api as generated } from "../../convex/_generated/api";
+import { api as generated } from "#convex/_generated/api.js";
 
 /** The public Convex functions in convex/api/, called as `api.<table>.<function>`. */
 export const api = generated.api;

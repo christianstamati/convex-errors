@@ -2,6 +2,10 @@
   "name": "minimal",
   "private": true,
   "type": "module",
+  "imports": {
+    "#convex/*": "./convex/*",
+    "#src/*": "./src/*"
+  },
   "scripts": {
     "dev": "bun run --cwd ../../packages/convex-errors build && bun run --parallel dev:lib dev:web dev:convex",
     "dev:lib": "bun run --cwd ../../packages/convex-errors dev",

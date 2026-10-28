@@ -23,4 +23,15 @@ const create = mutation({
   },
 });
 
-export const notesApi = { list, create };
+const remove = mutation({
+  args: { id: v.id("notes") },
+  returns: v.null(),
+  handler: async (ctx, { id }) => {
+    const note = await ctx.db.get("notes", id);
+    if (!note) throw errors.create("note_not_found");
+    await ctx.db.delete("notes", id);
+    return null;
+  },
+});
+
+export const notesApi = { list, create, remove };
