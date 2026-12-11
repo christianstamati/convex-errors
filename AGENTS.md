@@ -11,9 +11,11 @@ packages/convex-errors/  The library: src/, tests in test/, README samples in ex
 examples/minimal/        Plain Vite + React app that uses the library
   convex/                Its Convex functions in models/<table>/, made public in api/, and schema.
                          _generated/ is committed, never edit it
-                         (_generated/ai/ holds Convex's guidelines.md for agents)
+                         (_generated/ai/ holds the state of `convex ai-files`)
 examples/paraglide/      The minimal app on TanStack Start, translated with Paraglide (en, it).
                          src/paraglide/ is compiled by `bun install` (prepare) and not committed
+examples/*/AGENTS.md     Written by `convex dev` and `codegen`: points agents at the Convex docs
+                         for the installed version. Commit it, don't edit it (CLAUDE.md imports it)
 convex.json              Points the Convex CLI at examples/minimal/convex/ when run from the root
 .agents/skills/          Convex agent skills from `convex ai-files install`, also in .claude/skills/
 ```
@@ -47,15 +49,20 @@ The pre-commit hook runs `vp check --fix` on staged files. Don't skip it with `-
   The root tsconfig.json covers only `vite.config.ts`.
 - Env vars a Convex function needs must be set with `bunx convex env set` in the example's
   Convex folder: examples/minimal or examples/paraglide.
-- The Convex agent skills, `skills-lock.json` and `examples/minimal/convex/_generated/ai/` come from
-  `npx convex ai-files install`. Don't edit them by hand; `vp check` skips the skills.
+- The Convex agent skills, `skills-lock.json`, the Convex section below and
+  `examples/minimal/convex/_generated/ai/` come from Convex AI files. Don't edit them by hand;
+  `vp check` skips the skills. Update them from the repo root with
+  `npm_config_force=true bunx convex ai-files update`. Plain `npx` fails because npm rejects
+  the bun-only `devEngines`. Don't use `skills update` directly: it turns the folders in
+  `.claude/skills/` into symlinks, and they're meant to be copies of `.agents/skills/`.
+
+<!-- convex-ai-start -->
 
 This project uses [Convex](https://convex.dev) as its backend.
 
-When working on Convex code, **always read
-`examples/minimal/convex/_generated/ai/guidelines.md` first** for important guidelines on
-how to correctly use Convex APIs and patterns. The file contains rules that
-override what you may have learned about Convex from training data.
+Convex may differ from your training data: APIs, conventions and
+recommended components may all have changed. Before writing any Convex code,
+read the relevant guide at https://docs.convex.dev.
 
 Convex agent skills for common tasks can be installed by running
 `npx convex ai-files install`.
