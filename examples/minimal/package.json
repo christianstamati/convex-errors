@@ -15,15 +15,15 @@
   },
   "dependencies": {
     "@cs-stack/convex-errors": "workspace:*",
-    "convex": "^1.48.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "convex": "^1.51.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sonner": "^2.0.8"
   },
   "devDependencies": {
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^6.0.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^7.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:"
